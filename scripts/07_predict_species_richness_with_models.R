@@ -105,8 +105,9 @@ function_predict_with_models <- function(df, scale) {
     type = "response"
   )
   
-  # Convert predictions to raster
+  # Convert predictions to raster and set crs
   prediction_raster <- rasterFromXYZ(df[, c("x", "y", "prediction")])
+  crs(prediction_raster) <- crs(stacked_rasters)
   plot(prediction_raster)
   
   # write tif file to output folder
